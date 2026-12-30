@@ -1,0 +1,35 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployedAt": "2026-12-30T00:00:29.599Z",
+  "startBlock": 12439657,
+  "marketplace": "0xfc9d2FAD62c1aEBFBE75Cc97F726A0aCB9ebEB01",
+  "converter": "0x5ea0f20d6209f699a5a740E940af57fe0CbC91d7",
+  "stablecoin": "0xb56ed752ce9b740974Ad85C770d66FF31cA54Be4",
+  "stablecoinMock": true,
+  "tokenDecimals": 6,
+  "feeds": {
+    "USDC": {
+      "address": "0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E",
+      "mock": false
+    },
+    "VND": {
+      "address": "0xC8073ae8037eb5b1f2e444CA7efae8340031d1ed",
+      "mock": true
+    },
+    "EUR": {
+      "address": "0xA5D1830cE2f313b4225F3d63bFE15f5C59509A26",
+      "mock": true
+    },
+    "JPY": {
+      "address": "0x2f219462D038F8BbcfA065D462c871da6E7fb431",
+      "mock": true
+    },
+    "GBP": {
+      "address": "0x5e1B4c8eA5B55B1FD7368Aa81ca4adE7d5163100",
+      "mock": true
+    }
+  },
+  "admin": "0xB6cDe9965333473129c7703909EA2D998a7Fb1BE",
+  "treasury": "0xB6cDe9965333473129c7703909EA2D998a7Fb1BE"
+}
