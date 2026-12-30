@@ -20,7 +20,8 @@ export default function Auth({ initialMode = "login", onSuccess, onSwitchMode })
   const [currency, setCurrency] = useState("VND");
   const [shopName, setShopName] = useState("");
   const [payoutCurrency, setPayoutCurrency] = useState("VND");
-  const [walletType, setWalletType] = useState("local"); // "local" | "metamask"
+  const isLocal = config ? !!config.isLocal : true;
+  const [walletType, setWalletType] = useState(isLocal ? "local" : "metamask"); // "local" | "metamask"
   const [mmAddress, setMmAddress] = useState("");
 
   const [error, setError] = useState(null);
@@ -299,15 +300,21 @@ export default function Auth({ initialMode = "login", onSuccess, onSwitchMode })
 
             <div className="subcard">
               <strong>👛 Ví Blockchain cho giao dịch</strong>
-              <label className="checkbox-field">
-                <input
-                  type="radio"
-                  name="walletType"
-                  checked={walletType === "local"}
-                  onChange={() => setWalletType("local")}
-                />
-                <span>Tự động tạo ví trên hệ thống (tặng sẵn 1.000 mUSDC thử nghiệm)</span>
-              </label>
+              {isLocal ? (
+                <label className="checkbox-field">
+                  <input
+                    type="radio"
+                    name="walletType"
+                    checked={walletType === "local"}
+                    onChange={() => setWalletType("local")}
+                  />
+                  <span>Tự động tạo ví trên hệ thống (tặng sẵn 1.000 mUSDC thử nghiệm)</span>
+                </label>
+              ) : (
+                <p className="small muted" style={{ margin: "4px 0 8px" }}>
+                  Trên mạng công khai ({config?.network}), vui lòng liên kết ví MetaMask cá nhân để ký giao dịch.
+                </p>
+              )}
               <label className="checkbox-field">
                 <input
                   type="radio"

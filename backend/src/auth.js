@@ -219,6 +219,13 @@ class AuthService {
     }
 
     let finalWalletType = walletType === "metamask" ? "metamask" : "local";
+    const activeChainId = this.getCtx?.()?.chain?.deployment?.chainId;
+    if (finalWalletType === "local" && activeChainId && activeChainId !== 31337) {
+      throw Object.assign(
+        new Error("Trên mạng công khai, vui lòng chọn liên kết ví MetaMask để đăng ký."),
+        { status: 400 }
+      );
+    }
     let finalAddress = null;
     let privateKey = null;
 

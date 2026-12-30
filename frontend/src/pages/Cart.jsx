@@ -17,6 +17,7 @@ export default function Cart({ onGoShop, onGoOrders, onRequireLogin }) {
     config,
     contracts,
     user,
+    signer,
     address,
     balance,
     currency,
@@ -114,9 +115,16 @@ export default function Cart({ onGoShop, onGoOrders, onRequireLogin }) {
   const insufficientBalance = balance !== null && totals.tokenTotal > 0n && balance < totals.tokenTotal;
 
   const handleCheckoutAll = async () => {
-    if (!user || !address) {
+    if (!user) {
       toast("info", "Vui lòng đăng nhập tài khoản để thanh toán giỏ hàng.");
       onRequireLogin?.();
+      return;
+    }
+    if (!address || !signer) {
+      toast(
+        "error",
+        "Tài khoản này chưa gắn ví ký giao dịch. Hãy đăng xuất và đăng ký/đăng nhập tài khoản có liên kết ví MetaMask (mạng Sepolia)."
+      );
       return;
     }
     if (stats?.paused) {
