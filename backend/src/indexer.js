@@ -18,7 +18,13 @@ class Indexer {
     this.confirmations = confirmations;
     this.maxActivity = maxActivity;
 
-    this.nextBlock = chain.deployment.startBlock ? Math.max(0, chain.deployment.startBlock - 50) : 0;
+    const isLocal = chain.deployment.chainId === 31337;
+    this.chunkSize = Number(process.env.LOG_CHUNK_SIZE || (isLocal ? 2000 : 10));
+    this.nextBlock = chain.deployment.startBlock
+      ? isLocal
+        ? Math.max(0, chain.deployment.startBlock - 50)
+        : chain.deployment.startBlock
+      : 0;
     this.latestBlock = 0;
     this.products = new Map();
     this.orders = new Map();
@@ -33,10 +39,11 @@ class Indexer {
   async poll() {
     const latest = await this.provider.getBlockNumber();
     this.latestBlock = latest;
-    if (latest >= this.nextBlock) {
-      const events = await this.market.queryFilter("*", this.nextBlock, latest);
+    while (this.nextBlock <= latest) {
+      const to = Math.min(latest, this.nextBlock + this.chunkSize - 1);
+      const events = await this.market.queryFilter("*", this.nextBlock, to);
       for (const ev of events) await this.handle(ev);
-      this.nextBlock = latest + 1;
+      this.nextBlock = to + 1;
     }
     await this.processPayouts(latest);
     this.ready = true;
